@@ -54,6 +54,10 @@ export const webToolNames = [
   'inspect-knowledge-context',
   'manage-knowledge-context',
   'scaffold-data-app',
+  'tdp-list-capture-connectors',
+  'tdp-start-credential-capture',
+  'tdp-get-credential-capture',
+  'tdp-list-credential-captures',
 ] as const;
 export type WebToolName = (typeof webToolNames)[number];
 
@@ -76,6 +80,7 @@ export const webToolGroupNames = [
   'content',
   'knowledge',
   'data-apps',
+  'tdp-tools',
 ] as const;
 export type WebToolGroupName = (typeof webToolGroupNames)[number];
 
@@ -133,6 +138,12 @@ export const webToolGroups = {
   content: ['delete-content', 'confirm-delete-content'],
   knowledge: ['query-knowledge-context', 'inspect-knowledge-context', 'manage-knowledge-context'],
   'data-apps': ['scaffold-data-app'],
+  'tdp-tools': [
+    'tdp-list-capture-connectors',
+    'tdp-start-credential-capture',
+    'tdp-get-credential-capture',
+    'tdp-list-credential-captures',
+  ],
 } as const satisfies Record<WebToolGroupName, Array<WebToolName>>;
 
 export function isWebToolName(value: unknown): value is WebToolName {

@@ -9,12 +9,14 @@ import {
   ResponseInterceptor,
 } from '../interceptors.js';
 import { assertSafeRequestUrl } from '../routeSafety/core.js';
+import { CaptureApi, flowEditorCapturePath } from './apis/credentialCaptureApi.js';
 import { AuthConfig } from './authConfig.js';
 import {
   AuthenticatedAuthenticationMethods,
   AuthenticationMethods,
 } from './methods/authenticationMethods.js';
 import ContentExplorationMethods from './methods/contentExplorationMethods.js';
+import CredentialCaptureMethods from './methods/credentialCaptureMethods.js';
 import DatasourcesMethods from './methods/datasourcesMethods.js';
 import FlowDocumentMethods from './methods/flowDocumentMethods.js';
 import FlowsMethods from './methods/flowsMethods.js';
@@ -166,6 +168,16 @@ export class RestApi {
     );
     this._addInterceptors(RestApi.baseUrlWithoutVersion, contentExplorationMethods.interceptors);
     return contentExplorationMethods;
+  }
+
+  credentialCaptureMethods(api: CaptureApi): CredentialCaptureMethods {
+    // Keep launch handles and raw capture responses out of the REST logging interceptors.
+    const baseUrl =
+      api === 'flow-editor' ? `${RestApi.host}${flowEditorCapturePath}/rest` : RestApi.baseUrl;
+    return new CredentialCaptureMethods(baseUrl, this.creds, {
+      timeout: this._maxRequestTimeoutMs,
+      signal: this._signal,
+    });
   }
 
   get datasourcesMethods(): DatasourcesMethods {

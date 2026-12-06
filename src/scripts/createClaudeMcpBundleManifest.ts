@@ -701,6 +701,31 @@ const envVars = {
     required: false,
     sensitive: false,
   },
+  TDP_TOOLS_ENABLED: {
+    includeInUserConfig: false,
+    type: 'boolean',
+    title: 'Enable experimental TDP tools',
+    description:
+      'Set to "true" on a local stdio PAT server to enable the Tableau credential capture fixture tools.',
+    required: false,
+    sensitive: false,
+  },
+  TDP_CAPTURE_API: {
+    includeInUserConfig: false,
+    type: 'string',
+    title: 'TDP capture API',
+    description: 'Use "flow-editor" for the dev Flow Editor POC. Defaults to "vizportal".',
+    required: false,
+    sensitive: false,
+  },
+  TDP_OPEN_CAPTURE_BROWSER: {
+    includeInUserConfig: false,
+    type: 'boolean',
+    title: 'Open the TDP capture browser',
+    description: 'Set to "true" to open the validated capture link from a local Windows MCP.',
+    required: false,
+    sensitive: false,
+  },
   KNOWLEDGE_TOOLS_ENABLED: {
     includeInUserConfig: false,
     type: 'boolean',

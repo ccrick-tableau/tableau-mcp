@@ -13,6 +13,7 @@ import {
   providerConfigSchema as featureGateProviderConfigSchema,
 } from './features/types.js';
 import { log } from './logging/logger.js';
+import type { CaptureApi } from './sdks/tableau/apis/credentialCaptureApi.js';
 import { isHttpsOrLoopbackUrl } from './server/oauth/loopbackHosts.js';
 import {
   isSessionStoreProvider,
@@ -107,6 +108,9 @@ export class Config extends BaseConfig {
   mutationTokenSecretPrevious: string;
   flowReadToolsEnabled: boolean | undefined;
   flowWriteToolsEnabled: boolean | undefined;
+  tdpToolsEnabled: boolean | undefined;
+  tdpCaptureApi: CaptureApi;
+  tdpOpenCaptureBrowser: boolean;
   knowledgeToolsEnabled: boolean | undefined;
   knowledgeWriteToolsEnabled: boolean | undefined;
   insightsToolsEnabled: boolean;
@@ -191,6 +195,9 @@ export class Config extends BaseConfig {
       MUTATION_TOKEN_SECRET_PREVIOUS: mutationTokenSecretPrevious,
       FLOW_READ_TOOLS_ENABLED: flowReadToolsEnabled,
       FLOW_WRITE_TOOLS_ENABLED: flowWriteToolsEnabled,
+      TDP_TOOLS_ENABLED: tdpToolsEnabled,
+      TDP_CAPTURE_API: tdpCaptureApi,
+      TDP_OPEN_CAPTURE_BROWSER: tdpOpenCaptureBrowser,
       KNOWLEDGE_TOOLS_ENABLED: knowledgeToolsEnabled,
       KNOWLEDGE_WRITE_TOOLS_ENABLED: knowledgeWriteToolsEnabled,
       INSIGHTS_TOOLS_ENABLED: insightsToolsEnabled,
@@ -424,6 +431,12 @@ export class Config extends BaseConfig {
     this.mutationTokenSecretPrevious = mutationTokenSecretPrevious?.trim() ?? '';
     this.flowReadToolsEnabled = parseOptionalBoolean(flowReadToolsEnabled);
     this.flowWriteToolsEnabled = parseOptionalBoolean(flowWriteToolsEnabled);
+    this.tdpToolsEnabled = parseOptionalBoolean(tdpToolsEnabled);
+    if (tdpCaptureApi && tdpCaptureApi !== 'vizportal' && tdpCaptureApi !== 'flow-editor') {
+      throw new Error('TDP_CAPTURE_API must be "vizportal" or "flow-editor".');
+    }
+    this.tdpCaptureApi = tdpCaptureApi === 'flow-editor' ? tdpCaptureApi : 'vizportal';
+    this.tdpOpenCaptureBrowser = parseOptionalBoolean(tdpOpenCaptureBrowser) === true;
     this.knowledgeToolsEnabled = parseOptionalBoolean(knowledgeToolsEnabled);
     this.knowledgeWriteToolsEnabled = parseOptionalBoolean(knowledgeWriteToolsEnabled);
     // Insight-cards tools (generate-insight-cards) are gated off by default while
