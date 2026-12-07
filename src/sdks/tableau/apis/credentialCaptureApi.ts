@@ -6,11 +6,13 @@ import { luidSchema, pathParam } from '../../routeSafety/ids.js';
 export const captureConnectorIdSchema = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/);
 export type CaptureApi = 'vizportal' | 'flow-editor';
 export const flowEditorCapturePath = '/flow-editor/api/capture-poc';
+const captureMode = z.enum(['oauth', 'demo_receipt']).optional();
 
 const captureConnectorSchema = z.object({
   connectorId: captureConnectorIdSchema,
   caption: z.string().max(160),
   captureSupported: z.boolean().optional(),
+  captureMode,
 });
 
 export type CaptureConnector = z.infer<typeof captureConnectorSchema>;
@@ -18,6 +20,7 @@ export type CaptureConnector = z.infer<typeof captureConnectorSchema>;
 const captureSnapshotSchema = z.object({
   captureId: luidSchema,
   connectorId: captureConnectorIdSchema,
+  captureMode,
   status: z.enum(['awaiting_user', 'ready', 'cancelled', 'failed', 'expired']),
   expiresAt: z.iso.datetime({ offset: true }).nullish(),
   launchUrl: z.string().max(2048).nullish(),

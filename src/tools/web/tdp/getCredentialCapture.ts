@@ -19,7 +19,7 @@ export function getGetCredentialCaptureTool(server: WebMcpServer): WebTool<typeo
     minRequiredRole: SiteRole.VIEWER,
     disabled: captureDisabled,
     description:
-      'Checks the exact Tableau capture once when the user returns from the browser. Ready means Tableau completed the capture flow. On a demo connector this can be a fixture receipt. The capture ID is temporary and cannot be used as a Tableau data source or connection ID.',
+      'Checks the exact Tableau capture once when the user returns from the browser. Ready means Tableau completed the flow. Report a demo_receipt as a demo receipt. The capture ID is temporary and cannot be used as a Tableau data source or connection ID.',
     paramsSchema,
     annotations: {
       title: 'Get Credential Capture Status',
@@ -38,11 +38,12 @@ export function getGetCredentialCaptureTool(server: WebMcpServer): WebTool<typeo
             if (capture.captureId.toLowerCase() !== captureId.toLowerCase()) {
               throw new Error('Unexpected ID in capture response');
             }
-            const { connectorId, status, expiresAt } = capture;
+            const { connectorId, status, expiresAt, captureMode } = capture;
             return {
               captureId: capture.captureId,
               connectorId,
               status,
+              ...(captureMode ? { captureMode } : {}),
               ...(status === 'awaiting_user' && expiresAt ? { expiresAt } : {}),
             };
           }),

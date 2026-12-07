@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import type { CaptureSnapshot } from '../../../sdks/tableau/apis/credentialCaptureApi.js';
 import { SiteRole } from '../../../sdks/tableau/types/user.js';
 import { WebMcpServer } from '../../../server.web.js';
 import { WebTool } from '../tool.js';
@@ -15,6 +16,7 @@ const paramsSchema = z.strictObject({
 type AvailableCapture = {
   captureId: string;
   connectorId: string;
+  captureMode?: CaptureSnapshot['captureMode'];
 } & ({ status: 'ready' } | { status: 'awaiting_user'; expiresAt: string; launchUrl: string });
 
 export function getListCredentialCapturesTool(server: WebMcpServer): WebTool<typeof paramsSchema> {
@@ -41,9 +43,17 @@ export function getListCredentialCapturesTool(server: WebMcpServer): WebTool<typ
           useCaptureApi(extra, async (methods, siteId) => {
             const records = await methods.listCaptures(siteId);
             const captures: AvailableCapture[] = [];
-            for (const { captureId, connectorId, status, expiresAt, launchUrl } of records) {
+            for (const {
+              captureId,
+              connectorId,
+              status,
+              expiresAt,
+              launchUrl,
+              captureMode,
+            } of records) {
+              const summary = { captureId, connectorId, ...(captureMode ? { captureMode } : {}) };
               if (status === 'ready') {
-                captures.push({ captureId, connectorId, status });
+                captures.push({ ...summary, status });
               } else if (includePending && status === 'awaiting_user' && expiresAt && launchUrl) {
                 const url = getTableauCaptureUrl(
                   launchUrl,
@@ -51,7 +61,7 @@ export function getListCredentialCapturesTool(server: WebMcpServer): WebTool<typ
                   extra.config.tdpCaptureApi,
                 );
                 if (url) {
-                  captures.push({ captureId, connectorId, status, expiresAt, launchUrl: url });
+                  captures.push({ ...summary, status, expiresAt, launchUrl: url });
                 }
               }
             }

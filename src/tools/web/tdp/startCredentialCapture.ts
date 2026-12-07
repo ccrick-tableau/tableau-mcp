@@ -46,8 +46,13 @@ export function getStartCredentialCaptureTool(server: WebMcpServer): WebTool<typ
             if (capture.connectorId !== connectorId) {
               throw new Error('Unexpected connector in capture response');
             }
-            const { captureId, status, expiresAt } = capture;
-            const summary = { captureId, connectorId, status };
+            const { captureId, status, expiresAt, captureMode } = capture;
+            const summary = {
+              captureId,
+              connectorId,
+              status,
+              ...(captureMode ? { captureMode } : {}),
+            };
             if (status !== 'awaiting_user') {
               return summary;
             }

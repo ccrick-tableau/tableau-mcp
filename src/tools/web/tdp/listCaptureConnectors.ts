@@ -14,7 +14,7 @@ export function getListCaptureConnectorsTool(server: WebMcpServer): WebTool<type
     minRequiredRole: SiteRole.VIEWER,
     disabled: captureDisabled,
     description:
-      'Reads the current connector catalog from Tableau and returns the connectors available for capture. Use when the user needs to choose a connector.',
+      'Lists the current Tableau connector catalog, including preview-only entries. Use when the user needs to choose a connector. A demo_receipt mode only records completion of the demo. An oauth mode completes through Tableau sign-in.',
     paramsSchema,
     annotations: {
       title: 'List Capture Connectors',
@@ -31,13 +31,14 @@ export function getListCaptureConnectorsTool(server: WebMcpServer): WebTool<type
           useCaptureApi(extra, async (methods, siteId) => {
             const connectors = await methods.list(siteId);
             return {
-              connectors: connectors
-                .filter(({ captureSupported }) => captureSupported !== false)
-                .map(({ connectorId, caption, captureSupported }) => ({
+              connectors: connectors.map(
+                ({ connectorId, caption, captureSupported, captureMode }) => ({
                   connectorId,
                   displayName: caption.replace(/[\p{Cc}\p{Cf}]/gu, '').trim() || connectorId,
                   ...(captureSupported === undefined ? {} : { captureSupported }),
-                })),
+                  ...(captureMode ? { captureMode } : {}),
+                }),
+              ),
             };
           }),
         constrainSuccessResult: (result) => ({ type: 'success', result }),

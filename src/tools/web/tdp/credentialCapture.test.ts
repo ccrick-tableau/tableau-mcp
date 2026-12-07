@@ -331,7 +331,7 @@ describe('TDP credential capture over MCP', () => {
     expect(openCaptureBrowser).toHaveBeenCalledTimes(requested ? 1 : 2);
   });
 
-  it('returns only currently available connector choices', async () => {
+  it('returns the current catalog with the reported capture support for each connector', async () => {
     vi.stubEnv('TDP_TOOLS_ENABLED', 'true');
     vi.stubEnv('TDP_CAPTURE_API', 'flow-editor');
     captureRoute = flowEditorRoute;
@@ -348,6 +348,7 @@ describe('TDP credential capture over MCP', () => {
       text: JSON.stringify({
         connectors: [
           { connectorId: 'postgres', displayName: 'PostgreSQL', captureSupported: true },
+          { connectorId: 'preview', displayName: 'Preview only', captureSupported: false },
         ],
       }),
     });
@@ -356,10 +357,24 @@ describe('TDP credential capture over MCP', () => {
       connectorId: 'snowflake',
       caption: 'Snowflake',
       captureSupported: true,
+      captureMode: 'oauth',
     });
     const next = await connected.callTool(listRequest);
-    expect(JSON.stringify(next)).toContain('Snowflake');
-    expect(JSON.stringify(next)).not.toContain('Preview only');
+    expect(next.content).toContainEqual({
+      type: 'text',
+      text: JSON.stringify({
+        connectors: [
+          { connectorId: 'postgres', displayName: 'PostgreSQL', captureSupported: true },
+          { connectorId: 'preview', displayName: 'Preview only', captureSupported: false },
+          {
+            connectorId: 'snowflake',
+            displayName: 'Snowflake',
+            captureSupported: true,
+            captureMode: 'oauth',
+          },
+        ],
+      }),
+    });
     expect(requests).toEqual([
       `GET ${flowEditorRoute}/connectors`,
       `GET ${flowEditorRoute}/connectors`,
