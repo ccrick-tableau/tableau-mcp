@@ -38,6 +38,11 @@ const TOOLS_WITHOUT_API_SCOPES_WITH_PASSTHROUGH_GUARD: ReadonlyArray<WebToolName
   // Staged data source upload URL creation: no Tableau REST API call. The tool callback explicitly
   // returns an error for Passthrough auth before issuing a signed upload URL.
   'request-datasource-upload',
+  // Capture fixture callbacks require the local stdio PAT configuration and reject request auth.
+  'tdp-list-capture-connectors',
+  'tdp-start-credential-capture',
+  'tdp-get-credential-capture',
+  'tdp-list-credential-captures',
 ];
 
 describe('passthroughAuthMiddleware', () => {

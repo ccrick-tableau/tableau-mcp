@@ -85,6 +85,9 @@ export interface ProcessEnvWeb extends ProcessEnvBase {
   MUTATION_TOKEN_SECRET_PREVIOUS: string | undefined;
   FLOW_READ_TOOLS_ENABLED: string | undefined;
   FLOW_WRITE_TOOLS_ENABLED: string | undefined;
+  TDP_TOOLS_ENABLED: string | undefined;
+  TDP_CAPTURE_API: string | undefined;
+  TDP_OPEN_CAPTURE_BROWSER: string | undefined;
   KNOWLEDGE_TOOLS_ENABLED: string | undefined;
   KNOWLEDGE_WRITE_TOOLS_ENABLED: string | undefined;
   INSIGHTS_TOOLS_ENABLED: string | undefined;

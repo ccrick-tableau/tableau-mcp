@@ -3,6 +3,7 @@
   "interactive-viz": false,
   "mcp-apps-for-claude": false,
   "datasource-authoring": false,
+  "tdp-tools": false,
   "flow-read-tools": true,
   "flow-write-tools": true,
   "knowledge-tools": false,

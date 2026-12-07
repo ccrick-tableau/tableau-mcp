@@ -14,6 +14,7 @@ import { z } from 'zod';
 
 import * as authenticationApi from '../tableau/apis/authenticationApi.js';
 import * as contentExplorationApi from '../tableau/apis/contentExplorationApi.js';
+import * as credentialCaptureApi from '../tableau/apis/credentialCaptureApi.js';
 import * as datasourcesApi from '../tableau/apis/datasourcesApi.js';
 import * as flowDocumentApi from '../tableau/apis/flowDocumentApi.js';
 import * as flowsApi from '../tableau/apis/flowsApi.js';
@@ -48,6 +49,7 @@ const modules: Record<string, Record<string, unknown>> = {
   'tableau-oauth/apis.ts': tableauOAuthApi,
   'tableau/apis/authenticationApi.ts': authenticationApi,
   'tableau/apis/contentExplorationApi.ts': contentExplorationApi,
+  'tableau/apis/credentialCaptureApi.ts': credentialCaptureApi,
   'tableau/apis/datasourcesApi.ts': datasourcesApi,
   'tableau/apis/flowDocumentApi.ts': flowDocumentApi,
   'tableau/apis/flowsApi.ts': flowsApi,

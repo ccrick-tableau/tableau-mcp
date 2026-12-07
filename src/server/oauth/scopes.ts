@@ -280,6 +280,11 @@ const toolScopeMap: Record<
     optionalApiScopes?: ReadonlySet<TableauApiScope>;
   }
 > = {
+  // The capture fixture only registers for local stdio with a REST session.
+  'tdp-list-capture-connectors': { mcp: [], api: new Set() },
+  'tdp-start-credential-capture': { mcp: [], api: new Set() },
+  'tdp-get-credential-capture': { mcp: [], api: new Set() },
+  'tdp-list-credential-captures': { mcp: [], api: new Set() },
   'list-datasources': {
     mcp: ['tableau:mcp:datasource:read'],
     api: new Set(['tableau:content:read', 'tableau:mcp_site_settings:read']),

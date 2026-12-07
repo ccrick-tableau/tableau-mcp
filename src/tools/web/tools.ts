@@ -38,6 +38,10 @@ import { getRenderInteractiveVizTool } from './renderInteractiveViz/renderIntera
 import { getResetConsentTool } from './resetConsent/resetConsent.js';
 import { getRevokeAccessTokenTool } from './revokeAccessToken/revokeAccessToken.js';
 import { getScaffoldDataAppTool } from './scaffoldDataApp/scaffoldDataApp.js';
+import { getGetCredentialCaptureTool } from './tdp/getCredentialCapture.js';
+import { getListCaptureConnectorsTool } from './tdp/listCaptureConnectors.js';
+import { getListCredentialCapturesTool } from './tdp/listCredentialCaptures.js';
+import { getStartCredentialCaptureTool } from './tdp/startCredentialCapture.js';
 import { getListUsersTool } from './users/listUsers.js';
 import { getUpdateUserTool } from './users/updateUser.js';
 import { getGetCustomViewDataTool } from './views/getCustomViewData.js';
@@ -110,4 +114,8 @@ export const webToolFactories = [
   getDeleteContentTool,
   getConfirmDeleteContentTool,
   getScaffoldDataAppTool,
+  getListCaptureConnectorsTool,
+  getStartCredentialCaptureTool,
+  getGetCredentialCaptureTool,
+  getListCredentialCapturesTool,
 ];
